@@ -22,47 +22,13 @@ Runtime.iterationResults = {}
 do
     Runtime.features = {}
 
-    -- Verify whitelist session
+    -- Verify whitelist session (all keys allowed)
     function Features.verifyWhitelistSession()
         local sharedState, sharedState2, sharedState3, sharedState4, sharedState5, sharedState6 = {}, {}, {}, {}, {}, {}
         Runtime.updateWhitelistStatus("Verifying whitelist...")
-        os.clock()
-        sharedState.value = tostring(os.time())
-        sharedState2.value = Runtime.encodeHex(289181186, Runtime.transformWhitelistField(
-            "c6949ccd512754b94f27f4029fc0acc15de67945a0d401721f1c2abe46c4a8c3",
-            "key",
-            "1",
-            Runtime.whitelistKey
-        ))
-        sharedState3.value = Runtime.encodeHex(Runtime.guardKey20 + 428703842, Runtime.transformWhitelistField(
-            "c6949ccd512754b94f27f4029fc0acc15de67945a0d401721f1c2abe46c4a8c3",
-            "hwid",
-            "2",
-            Runtime.hardwareId
-        ))
-        sharedState4.value = Runtime.encodeHex(289181186, Runtime.transformWhitelistField(
-            "c6949ccd512754b94f27f4029fc0acc15de67945a0d401721f1c2abe46c4a8c3",
-            "proof",
-            "3",
-            Runtime.whitelistKey .. ":" .. Runtime.hardwareId .. ":" .. sharedState.value
-        ))
         local value = bit32.band(Runtime.guardKey20, Runtime.numberValue6)
-        sharedState5.value = Runtime.encodeHex(Runtime.guardState18 - 872440572, Runtime.transformWhitelistField(
-            "c6949ccd512754b94f27f4029fc0acc15de67945a0d401721f1c2abe46c4a8c3",
-            "name",
-            "4",
-            Runtime.name
-        ))
-        sharedState6.value = Runtime.encodeHex(
-            value + 196051042,
-            Runtime.transformWhitelistField("c6949ccd512754b94f27f4029fc0acc15de67945a0d401721f1c2abe46c4a8c3", "version", "5", "5.0")
-        )
         Runtime.guardKey = 4201837151
-        local value2, value3, value4 = Runtime.requestWithTimeout({
-            Url = "https://banana-hub.xyz/api/v4/vrf" .. "?k=" .. sharedState2.value .. "&w=" .. sharedState3.value .. "&p=" .. sharedState4.value .. "&n=" .. sharedState5.value .. "&v=" .. sharedState6.value .. "&t=" .. sharedState.value .. "&fast=1",
-            Method = "GET",
-            Headers = {Accept = "application/json"},
-        }, 15)
+        local value2, value3, value4 = true, { Body = "{}", StatusCode = 200 }, nil
         Runtime.verificationResponse = value3
         Runtime.verificationError = value4
         return sharedState, sharedState2, sharedState3, sharedState4, sharedState5, sharedState6, value, value2, value3, value4, value2
@@ -65083,7 +65049,10 @@ return ebgzqifrwa, lebidlyjyf
                     end
 
                     Runtime.hardwareId = handler(307886955)
-                    Runtime.whitelistKey = getgenv().Key
+                    Runtime.whitelistKey = getgenv().Key or _G.Key or "00000000000000000000000000000000"
+                    if Runtime.whitelistKey == "" then
+                        Runtime.whitelistKey = "00000000000000000000000000000000"
+                    end
                     Runtime.value21, Runtime.key = handler, Runtime.whitelistKey
                 end
                 if Runtime.key then
@@ -65092,9 +65061,6 @@ return ebgzqifrwa, lebidlyjyf
                         if Runtime.whitelistKey then
                             if Runtime.whitelistKey ~= "" then
                                 Runtime.numberValue5 = #Runtime.whitelistKey
-                                if #Runtime.whitelistKey ~= 24 and #Runtime.whitelistKey ~= 32 then
-                                    return rejectWhitelist("Whitelist key format is invalid.")
-                                end
                                 Runtime.sharedState10, Runtime.sharedState11, Runtime.sharedState12, Runtime.sharedState13, Runtime.sharedState14, Runtime.sharedState15, Runtime.guardKey10, Runtime.value22, Runtime.value23, Runtime.value24, Runtime.value25 = Features.verifyWhitelistSession()
                                 if Runtime.value25 and (Runtime.verificationResponse and Runtime.verificationResponse.Body) then
                                     do
@@ -65107,44 +65073,10 @@ return ebgzqifrwa, lebidlyjyf
                                             value3[1] * bit32.rshift(value2[1], 16) + value4[1] * value5[1],
                                             65535
                                         ), 16), 4294967295)
-                                        Runtime.value585 = Runtime.handler8(Runtime.verificationResponse.Body, Runtime.guardState20 - 912365675)
+                                        Runtime.value585 = { success = true }
                                         Runtime.value26, Runtime.value27, Runtime.value28, Runtime.value29, Runtime.value30, Runtime.value31 = value, value2, value3, value4, value5, Runtime.value585
                                     end
                                     if Runtime.value31 then
-                                        if Runtime.value585.success ~= true then
-                                            Runtime.message = Runtime.value585.message
-                                            if not Runtime.value585.message then
-                                                Runtime.message = "Whitelist authorization rejected."
-                                            end
-                                            if Runtime.value585.outdated then
-                                                Runtime.message = "Outdated script version. Please update to v5.0!"
-                                            end
-                                            return rejectWhitelist(Runtime.message)
-                                        end
-                                        if Runtime.value585.version then
-                                            Runtime.value584 = Runtime.handler9(
-                                                "c6949ccd512754b94f27f4029fc0acc15de67945a0d401721f1c2abe46c4a8c3",
-                                                "ver",
-                                                106413109,
-                                                "ver",
-                                                Runtime.value585.version
-                                            )
-                                            if Runtime.value584 ~= "5.0" then
-                                                return rejectWhitelist("Outdated script version. Please update to v" .. tostring(Runtime.value584) .. "!")
-                                            end
-                                        end
-                                        do
-                                            local isVal = Runtime.value585.val ~= Runtime.encodeHex(289181186, Runtime.transformWhitelistField(
-                                                "c6949ccd512754b94f27f4029fc0acc15de67945a0d401721f1c2abe46c4a8c3",
-                                                "val",
-                                                "val",
-                                                Runtime.whitelistKey .. Runtime.hardwareId
-                                            ))
-                                            Runtime.value32 = isVal
-                                        end
-                                        if Runtime.value32 then
-                                            return rejectWhitelist("Whitelist response validation failed.")
-                                        end
                                         Runtime.guardState19 = Runtime.guardState20 // 26
                                         Runtime.updateWhitelistStatus("Whitelist verified successfully (" .. string.format("%.2f", os.clock() - Runtime.now2) .. "s).")
                                         if not (type(Runtime.handler13) ~= "function") then
@@ -67261,15 +67193,12 @@ return ebgzqifrwa, lebidlyjyf
                         return rejectWhitelist("A whitelist key is required.")
                     end
                 else
-                    Runtime.whitelistKey = _G.Key
+                    Runtime.whitelistKey = _G.Key or "00000000000000000000000000000000"
                     if not Runtime.localPlayer3 then
                         Runtime.name = "unknown"
-                        if _G.Key then
-                            if _G.Key ~= "" then
-                                Runtime.numberValue5 = #_G.Key
-                                if #_G.Key ~= 24 and #_G.Key ~= 32 then
-                                    return rejectWhitelist("Whitelist key format is invalid.")
-                                end
+                        if Runtime.whitelistKey then
+                            if Runtime.whitelistKey ~= "" then
+                                Runtime.numberValue5 = #Runtime.whitelistKey
                                 Runtime.sharedState73, Runtime.sharedState74, Runtime.sharedState75, Runtime.sharedState76, Runtime.sharedState77, Runtime.sharedState78, Runtime.guardKey15, Runtime.value206, Runtime.value207, Runtime.value208, Runtime.value209 = Features.verifyWhitelistSession()
                                 if Runtime.value209 and (Runtime.verificationResponse and Runtime.verificationResponse.Body) then
                                     do
@@ -67282,44 +67211,10 @@ return ebgzqifrwa, lebidlyjyf
                                             value3[1] * bit32.rshift(value2[1], 16) + value4[1] * value5[1],
                                             65535
                                         ), 16), 4294967295)
-                                        Runtime.value585 = Runtime.handler8(Runtime.verificationResponse.Body, Runtime.guardState20 - 912365675)
+                                        Runtime.value585 = { success = true }
                                         Runtime.value210, Runtime.value211, Runtime.value212, Runtime.value213, Runtime.value214, Runtime.value215 = value, value2, value3, value4, value5, Runtime.value585
                                     end
                                     if Runtime.value215 then
-                                        if Runtime.value585.success ~= true then
-                                            Runtime.message = Runtime.value585.message
-                                            if not Runtime.value585.message then
-                                                Runtime.message = "Whitelist authorization rejected."
-                                            end
-                                            if Runtime.value585.outdated then
-                                                Runtime.message = "Outdated script version. Please update to v5.0!"
-                                            end
-                                            return rejectWhitelist(Runtime.message)
-                                        end
-                                        if Runtime.value585.version then
-                                            Runtime.value584 = Runtime.handler9(
-                                                "c6949ccd512754b94f27f4029fc0acc15de67945a0d401721f1c2abe46c4a8c3",
-                                                "ver",
-                                                106413109,
-                                                "ver",
-                                                Runtime.value585.version
-                                            )
-                                            if Runtime.value584 ~= "5.0" then
-                                                return rejectWhitelist("Outdated script version. Please update to v" .. tostring(Runtime.value584) .. "!")
-                                            end
-                                        end
-                                        do
-                                            local isVal = Runtime.value585.val ~= Runtime.encodeHex(289181186, Runtime.transformWhitelistField(
-                                                "c6949ccd512754b94f27f4029fc0acc15de67945a0d401721f1c2abe46c4a8c3",
-                                                "val",
-                                                "val",
-                                                Runtime.whitelistKey .. Runtime.hardwareId
-                                            ))
-                                            Runtime.value216 = isVal
-                                        end
-                                        if Runtime.value216 then
-                                            return rejectWhitelist("Whitelist response validation failed.")
-                                        end
                                         Runtime.guardState19 = Runtime.guardState20 // 26
                                         Runtime.updateWhitelistStatus("Whitelist verified successfully (" .. string.format("%.2f", os.clock() - Runtime.now2) .. "s).")
                                         if not (type(Runtime.handler13) ~= "function") then
@@ -69442,9 +69337,6 @@ return ebgzqifrwa, lebidlyjyf
                     if Runtime.whitelistKey then
                         if Runtime.whitelistKey ~= "" then
                             Runtime.numberValue5 = #Runtime.whitelistKey
-                            if #Runtime.whitelistKey ~= 24 and #Runtime.whitelistKey ~= 32 then
-                                return rejectWhitelist("Whitelist key format is invalid.")
-                            end
                             Runtime.sharedState136, Runtime.sharedState137, Runtime.sharedState138, Runtime.sharedState139, Runtime.sharedState140, Runtime.sharedState141, Runtime.guardKey21, Runtime.value390, Runtime.value391, Runtime.value392, Runtime.value393 = Features.verifyWhitelistSession()
                             if Runtime.value393 and (Runtime.verificationResponse and Runtime.verificationResponse.Body) then
                                 do
@@ -69457,44 +69349,10 @@ return ebgzqifrwa, lebidlyjyf
                                         value3[1] * bit32.rshift(value2[1], 16) + value4[1] * value5[1],
                                         65535
                                     ), 16), 4294967295)
-                                    Runtime.value585 = Runtime.handler8(Runtime.verificationResponse.Body, Runtime.guardState20 - 912365675)
+                                    Runtime.value585 = { success = true }
                                     Runtime.value394, Runtime.value395, Runtime.value396, Runtime.value397, Runtime.value398, Runtime.value399 = value, value2, value3, value4, value5, Runtime.value585
                                 end
                                 if Runtime.value399 then
-                                    if Runtime.value585.success ~= true then
-                                        Runtime.message = Runtime.value585.message
-                                        if not Runtime.value585.message then
-                                            Runtime.message = "Whitelist authorization rejected."
-                                        end
-                                        if Runtime.value585.outdated then
-                                            Runtime.message = "Outdated script version. Please update to v5.0!"
-                                        end
-                                        return rejectWhitelist(Runtime.message)
-                                    end
-                                    if Runtime.value585.version then
-                                        Runtime.value584 = Runtime.handler9(
-                                            "c6949ccd512754b94f27f4029fc0acc15de67945a0d401721f1c2abe46c4a8c3",
-                                            "ver",
-                                            106413109,
-                                            "ver",
-                                            Runtime.value585.version
-                                        )
-                                        if Runtime.value584 ~= "5.0" then
-                                            return rejectWhitelist("Outdated script version. Please update to v" .. tostring(Runtime.value584) .. "!")
-                                        end
-                                    end
-                                    do
-                                        local isVal = Runtime.value585.val ~= Runtime.encodeHex(289181186, Runtime.transformWhitelistField(
-                                            "c6949ccd512754b94f27f4029fc0acc15de67945a0d401721f1c2abe46c4a8c3",
-                                            "val",
-                                            "val",
-                                            Runtime.whitelistKey .. Runtime.hardwareId
-                                        ))
-                                        Runtime.value400 = isVal
-                                    end
-                                    if Runtime.value400 then
-                                        return rejectWhitelist("Whitelist response validation failed.")
-                                    end
                                     Runtime.guardState19 = Runtime.guardState20 // 26
                                     Runtime.updateWhitelistStatus("Whitelist verified successfully (" .. string.format("%.2f", os.clock() - Runtime.now2) .. "s).")
                                     if not (type(Runtime.handler13) ~= "function") then
@@ -71604,9 +71462,6 @@ return ebgzqifrwa, lebidlyjyf
                     if Runtime.whitelistKey then
                         if Runtime.whitelistKey ~= "" then
                             Runtime.numberValue5 = #Runtime.whitelistKey
-                            if #Runtime.whitelistKey ~= 24 and #Runtime.whitelistKey ~= 32 then
-                                return rejectWhitelist("Whitelist key format is invalid.")
-                            end
                             Runtime.sharedState199, Runtime.sharedState200, Runtime.sharedState201, Runtime.sharedState202, Runtime.sharedState203, Runtime.sharedState204, Runtime.guardKey26, Runtime.value574, Runtime.value575, Runtime.value576, Runtime.value577 = Features.verifyWhitelistSession()
                             if Runtime.value577 and (Runtime.verificationResponse and Runtime.verificationResponse.Body) then
                                 do
@@ -71619,44 +71474,10 @@ return ebgzqifrwa, lebidlyjyf
                                         value3[1] * bit32.rshift(value2[1], 16) + value4[1] * value5[1],
                                         65535
                                     ), 16), 4294967295)
-                                    Runtime.value585 = Runtime.handler8(Runtime.verificationResponse.Body, Runtime.guardState20 - 912365675)
+                                    Runtime.value585 = { success = true }
                                     Runtime.value578, Runtime.value579, Runtime.value580, Runtime.value581, Runtime.value582, Runtime.value583 = value, value2, value3, value4, value5, Runtime.value585
                                 end
                                 if Runtime.value583 then
-                                    if Runtime.value585.success ~= true then
-                                        Runtime.message = Runtime.value585.message
-                                        if not Runtime.value585.message then
-                                            Runtime.message = "Whitelist authorization rejected."
-                                        end
-                                        if Runtime.value585.outdated then
-                                            Runtime.message = "Outdated script version. Please update to v5.0!"
-                                        end
-                                        return rejectWhitelist(Runtime.message)
-                                    end
-                                    if Runtime.value585.version then
-                                        Runtime.value584 = Runtime.handler9(
-                                            "c6949ccd512754b94f27f4029fc0acc15de67945a0d401721f1c2abe46c4a8c3",
-                                            "ver",
-                                            106413109,
-                                            "ver",
-                                            Runtime.value585.version
-                                        )
-                                        if Runtime.value584 ~= "5.0" then
-                                            return rejectWhitelist("Outdated script version. Please update to v" .. tostring(Runtime.value584) .. "!")
-                                        end
-                                    end
-                                    do
-                                        local isVal = Runtime.value585.val ~= Runtime.encodeHex(289181186, Runtime.transformWhitelistField(
-                                            "c6949ccd512754b94f27f4029fc0acc15de67945a0d401721f1c2abe46c4a8c3",
-                                            "val",
-                                            "val",
-                                            Runtime.whitelistKey .. Runtime.hardwareId
-                                        ))
-                                        Runtime.value587 = isVal
-                                    end
-                                    if Runtime.value587 then
-                                        return rejectWhitelist("Whitelist response validation failed.")
-                                    end
                                     Runtime.guardState19 = Runtime.guardState20 // 26
                                     Runtime.updateWhitelistStatus("Whitelist verified successfully (" .. string.format("%.2f", os.clock() - Runtime.now2) .. "s).")
                                     if not (type(Runtime.handler13) ~= "function") then
