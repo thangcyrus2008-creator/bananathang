@@ -61,9 +61,12 @@ ClickState = 0
 Num_self = 25
 
 do
+	local Loading
+
 	repeat
-		task.wait()
-	until game:IsLoaded() and plr.PlayerGui:FindFirstChild("Main")
+		Loading = plr.PlayerGui:WaitForChild("Main"):WaitForChild("Loading") and game:IsLoaded()
+		wait()
+	until Loading
 end
 
 World1 = game.PlaceId == 2753915549 or game.PlaceId == 85211729168715
@@ -1697,7 +1700,9 @@ do
 
 		local HumanoidRootPart = plr.Character.HumanoidRootPart
 
-		getgenv().OnFarm = false
+		if not shouldTween then
+			getgenv().OnFarm = false
+		end
 		pcall(function()
 			if CanBypassTeleport(cFrame3) then
 				BypassTP(cFrame3)
@@ -1737,7 +1742,10 @@ do
 		end
 
 		local Magnitude = (cFrame3.Position - HumanoidRootPart.Position).Magnitude
-		local tweenInfo = TweenInfo.new(Magnitude / (Magnitude <= 15 and (getgenv().TweenSpeedNear or 180) or getgenv().TweenSpeedFar or 150), Enum.EasingStyle.Linear)
+		if (HumanoidRootPart.Position - Part.Position).Magnitude > 200 then
+			Part.CFrame = HumanoidRootPart.CFrame
+		end
+		local tweenInfo = TweenInfo.new(math.max(Magnitude / (Magnitude <= 15 and (getgenv().TweenSpeedNear or 180) or getgenv().TweenSpeedFar or 150), 0.05), Enum.EasingStyle.Linear)
 		local tween = game:GetService("TweenService"):Create(Part, tweenInfo, {
 			CFrame = CFrame.new(cFrame3.Position)
 		})
@@ -6079,7 +6087,8 @@ do
 
 	task.spawn(function()
 		while task.wait(1) do
-			local MoonTextureId = game:GetService("Lighting").Sky.MoonTextureId
+			local Sky = game:GetService("Lighting"):FindFirstChildOfClass("Sky")
+			local MoonTextureId = Sky and Sky.MoonTextureId or ""
 			local s8 = "Moon: 0/5"
 
 			if MoonTextureId == "http://www.roblox.com/asset/?id=9709149431" then
@@ -6260,11 +6269,11 @@ do
 		if select("#", ...) == 1 and select(1, ...) == "Quest" then
 			local TrackedQuestFrame = game.Players.LocalPlayer.PlayerGui:FindFirstChild("TrackedQuestFrame")
 
-			if TrackedQuestFrame then
+			if TrackedQuestFrame and TrackedQuestFrame.Enabled then
 				local Frame = TrackedQuestFrame:FindFirstChild("Frame")
 
-				if Frame then
-					return TrackedQuestFrame.Enabled and Frame.Visible
+				if Frame and Frame.Visible then
+					return true
 				end
 			end
 		end
@@ -6276,14 +6285,14 @@ do
 	local function v305()
 		local TrackedQuestFrame = game.Players.LocalPlayer.PlayerGui:FindFirstChild("TrackedQuestFrame")
 
-		if TrackedQuestFrame then
+		if TrackedQuestFrame and TrackedQuestFrame.Enabled then
 			local Frame = TrackedQuestFrame:FindFirstChild("Frame")
 
 			if Frame and Frame.Visible then
 				local header = Frame:FindFirstChild("header")
 				local textLabel = header and header:FindFirstChild("textLabel")
 
-				if textLabel and textLabel:IsA("TextLabel") then
+				if textLabel and textLabel:IsA("TextLabel") and textLabel.Text ~= "" then
 					return tostring(textLabel.Text)
 				end
 			end
@@ -6354,7 +6363,7 @@ do
 				local exitTo
 
 				repeat
-					pcall(function()
+					local _farmOk, _farmErr = pcall(function()
 						local Character = plr.Character or plr.CharacterAdded:Wait()
 						local HumanoidRootPart = Character:WaitForChild("HumanoidRootPart")
 
@@ -6487,7 +6496,6 @@ do
 
 								while true do
 									task.wait(Sec)
-									_tp(v339.HumanoidRootPart.CFrame * CFrame.new(0, 20, 0))
 									t9.Kill(v339, _G.Level)
 
 									if v301("Quest") then
@@ -6537,6 +6545,9 @@ do
 							end
 						end
 					end)
+					if not _farmOk then
+						warn("[Lotus Hub] Auto Farm error:", _farmErr)
+					end
 					exitTo = nil
 
 					while task.wait(Sec) do
@@ -6891,7 +6902,7 @@ do
 				local exitTo
 
 				repeat
-					pcall(function()
+					local _farmOk, _farmErr = pcall(function()
 						if GetBP("God's Chalice") or GetBP("Sweet Chalice") then
 							_G.AutoFarmChest = false
 							_G.AutoChestBP = false
@@ -6902,6 +6913,9 @@ do
 							return
 						end
 					end)
+					if not _farmOk then
+						warn("[Lotus Hub] Auto Farm error:", _farmErr)
+					end
 					exitTo = nil
 
 					while wait(0.2) do
@@ -7569,7 +7583,7 @@ do
 			local response = game:GetService("ReplicatedStorage").Remotes.CommF_:InvokeServer("EliteHunter", "Progress")
 
 			if v426 ~= s12 then
-				v424:SetText("Status: " .. v426 .. " | Killed: " .. response)
+				v424:SetText("Status: " .. tostring(v426) .. " | Killed: " .. tostring(response or 0))
 				s12 = v426
 			end
 		end
@@ -8019,7 +8033,7 @@ do
 				local exitTo
 
 				repeat
-					pcall(function()
+					local _farmOk, _farmErr = pcall(function()
 						local LocalPlayer = game.Players.LocalPlayer
 						local HumanoidRootPart = LocalPlayer.Character and LocalPlayer.Character:FindFirstChild("HumanoidRootPart")
 						local CakeLoaf = workspace.Map:FindFirstChild("CakeLoaf")
@@ -8119,6 +8133,9 @@ do
 							end
 						end
 					end)
+					if not _farmOk then
+						warn("[Lotus Hub] Auto Farm error:", _farmErr)
+					end
 					exitTo = nil
 
 					while task.wait() do
@@ -8195,7 +8212,7 @@ do
 				local exitTo
 
 				repeat
-					pcall(function()
+					local _farmOk, _farmErr = pcall(function()
 						if workspace.Map.CakeLoaf:FindFirstChild("RedDoor") then
 							if workspace.Map.CakeLoaf:FindFirstChild("RedDoor") then
 								if GetBP("Red Key") then
@@ -8284,6 +8301,9 @@ do
 							end
 						end
 					end)
+					if not _farmOk then
+						warn("[Lotus Hub] Auto Farm error:", _farmErr)
+					end
 					exitTo = nil
 
 					while wait() do
@@ -8385,7 +8405,7 @@ do
 				local exitTo
 
 				repeat
-					pcall(function()
+					local _farmOk, _farmErr = pcall(function()
 						local v522 = GetConnectionEnemies("Dough King")
 
 						if v522 then
@@ -8410,6 +8430,9 @@ do
 							end
 						end
 					end)
+					if not _farmOk then
+						warn("[Lotus Hub] Auto Farm error:", _farmErr)
+					end
 					exitTo = nil
 
 					while task.wait() do
@@ -8789,15 +8812,22 @@ do
 	local v539 = GRP_Main_Tyrant_of_the_Skies:AddLabel("Eyes: 0/4")
 
 	Check_Eye = function()
-		local IslandModel = workspace.Map.TikiOutpost.IslandModel
+		local map = workspace:FindFirstChild("Map")
+		local tiki = map and map:FindFirstChild("TikiOutpost")
+		local IslandModel = tiki and tiki:FindFirstChild("IslandModel")
+		if not IslandModel then
+			return 0, false
+		end
 		local n4 = 0
 
-		for _, v1 in ipairs({
-			IslandModel.Eye1,
-			IslandModel.Eye2,
-			IslandModel.IslandChunks.E.Eye3,
-			IslandModel.IslandChunks.E.Eye4
-		}) do
+		local eye1 = IslandModel:FindFirstChild("Eye1")
+		local eye2 = IslandModel:FindFirstChild("Eye2")
+		local chunks = IslandModel:FindFirstChild("IslandChunks")
+		local chunkE = chunks and chunks:FindFirstChild("E")
+		local eye3 = chunkE and chunkE:FindFirstChild("Eye3")
+		local eye4 = chunkE and chunkE:FindFirstChild("Eye4")
+
+		for _, v1 in ipairs({eye1, eye2, eye3, eye4}) do
 			if v1 and v1.Transparency ~= 1 then
 				n4 += 1
 			end
@@ -10801,7 +10831,7 @@ do
 				local exitTo
 
 				repeat
-					pcall(function()
+					local _farmOk, _farmErr = pcall(function()
 						local Character = LocalPlayer.Character or LocalPlayer.CharacterAdded:Wait()
 						local HumanoidRootPart = Character:FindFirstChild("HumanoidRootPart")
 
@@ -10842,6 +10872,9 @@ do
 							end
 						end
 					end)
+					if not _farmOk then
+						warn("[Lotus Hub] Auto Farm error:", _farmErr)
+					end
 					exitTo = nil
 
 					while task.wait(0.5) do
@@ -10891,11 +10924,14 @@ do
 				local exitTo
 
 				repeat
-					pcall(function()
+					local _farmOk, _farmErr = pcall(function()
 						if not v759() then
 							RFJobsRemoteFunction:InvokeServer("FishingNPC", "Angler", "AskQuest")
 						end
 					end)
+					if not _farmOk then
+						warn("[Lotus Hub] Auto Farm error:", _farmErr)
+					end
 					exitTo = nil
 
 					while task.wait(1) do
