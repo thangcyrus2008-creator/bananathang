@@ -61,12 +61,9 @@ ClickState = 0
 Num_self = 25
 
 do
-	local Loading
-
 	repeat
-		Loading = plr.PlayerGui:WaitForChild("Main"):WaitForChild("Loading") and game:IsLoaded()
-		wait()
-	until Loading
+		task.wait()
+	until game:IsLoaded() and plr.PlayerGui:FindFirstChild("Main")
 end
 
 World1 = game.PlaceId == 2753915549 or game.PlaceId == 85211729168715
