@@ -67172,7 +67172,7 @@ return ebgzqifrwa, lebidlyjyf
                                             data.Desc = nil
                                             Runtime.value200, Runtime.value201, Runtime.value202, Runtime.value203, Runtime.value204, Runtime.value205 = data, value, value2, value3, value4, value5
                                         end
-                                        getgenv().__BF_LOADED = true; if type(getgenv().__BF_PROGRESS_CLOSE) == "function" then pcall(getgenv().__BF_PROGRESS_CLOSE) end; return
+                                        getgenv().__BF_LOADED = true; if type(getgenv().__BF_SHOW_UI) == "function" then pcall(getgenv().__BF_SHOW_UI) end; if type(getgenv().__BF_PROGRESS_CLOSE) == "function" then pcall(getgenv().__BF_PROGRESS_CLOSE) end; return
                                     end
                                     Runtime.value777 = tostring
                                     Runtime.statusCode = Runtime.verificationResponse.StatusCode
@@ -69310,7 +69310,7 @@ return ebgzqifrwa, lebidlyjyf
                                             data.Desc = nil
                                             Runtime.value384, Runtime.value385, Runtime.value386, Runtime.value387, Runtime.value388, Runtime.value389 = data, value, value2, value3, value4, value5
                                         end
-                                        getgenv().__BF_LOADED = true; if type(getgenv().__BF_PROGRESS_CLOSE) == "function" then pcall(getgenv().__BF_PROGRESS_CLOSE) end; return
+                                        getgenv().__BF_LOADED = true; if type(getgenv().__BF_SHOW_UI) == "function" then pcall(getgenv().__BF_SHOW_UI) end; if type(getgenv().__BF_PROGRESS_CLOSE) == "function" then pcall(getgenv().__BF_PROGRESS_CLOSE) end; return
                                     end
                                     Runtime.value777 = tostring
                                     Runtime.statusCode = Runtime.verificationResponse.StatusCode
@@ -71439,7 +71439,7 @@ return ebgzqifrwa, lebidlyjyf
                                         data.Desc = nil
                                         Runtime.value568, Runtime.value569, Runtime.value570, Runtime.value571, Runtime.value572, Runtime.value573 = data, value, value2, value3, value4, value5
                                     end
-                                    getgenv().__BF_LOADED = true; if type(getgenv().__BF_PROGRESS_CLOSE) == "function" then pcall(getgenv().__BF_PROGRESS_CLOSE) end; return
+                                    getgenv().__BF_LOADED = true; if type(getgenv().__BF_SHOW_UI) == "function" then pcall(getgenv().__BF_SHOW_UI) end; if type(getgenv().__BF_PROGRESS_CLOSE) == "function" then pcall(getgenv().__BF_PROGRESS_CLOSE) end; return
                                 end
                                 Runtime.value777 = tostring
                                 Runtime.statusCode = Runtime.verificationResponse.StatusCode
@@ -73564,7 +73564,7 @@ return ebgzqifrwa, lebidlyjyf
                                         data.Desc = nil
                                         Runtime.value770, Runtime.value771, Runtime.value772, Runtime.value773, Runtime.value774, Runtime.value775 = data, value, value2, value3, value4, value5
                                     end
-                                    getgenv().__BF_LOADED = true; if type(getgenv().__BF_PROGRESS_CLOSE) == "function" then pcall(getgenv().__BF_PROGRESS_CLOSE) end; return
+                                    getgenv().__BF_LOADED = true; if type(getgenv().__BF_SHOW_UI) == "function" then pcall(getgenv().__BF_SHOW_UI) end; if type(getgenv().__BF_PROGRESS_CLOSE) == "function" then pcall(getgenv().__BF_PROGRESS_CLOSE) end; return
                                 end
                                 Runtime.value777 = tostring
                                 Runtime.statusCode = Runtime.verificationResponse.StatusCode
